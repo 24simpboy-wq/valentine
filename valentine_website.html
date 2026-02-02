@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuny — Be My Valentine? 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 380px;
+    }
+
+    .photo {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #e91e63;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin: 10px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #e91e63;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      color: black;
+      position: absolute;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #e91e63;
+      font-weight: bold;
+    }
+
+    /* Hide YouTube player */
+    #player {
+      position: fixed;
+      left: -9999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="tuny.png" alt="Tuny" class="photo" />
+    <h1>Tuny, Will You Be My Valentine? 💕</h1>
+    <p>You mean the world to me… so choose wisely 😊</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes 💖</button>
+      <button id="no" onmouseover="moveNo()">No 😅</button>
+    </div>
+
+    <div id="message">Yay! You just made me the happiest person! 🥰</div>
+  </div>
+
+  <!-- Valentine song: Ed Sheeran - Perfect (autoplay & loop) -->
+  <iframe id="player" width="0" height="0"
+    src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+    frameborder="0" allow="autoplay">
+  </iframe>
+
+  <script>
+    function sayYes() {
+      document.getElementById('message').style.display = 'block';
+    }
+
+    function moveNo() {
+      const btn = document.getElementById('no');
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+  </script>
+</body>
+</html>
